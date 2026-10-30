@@ -4,16 +4,29 @@
 
 ## Визуальная демонстрация
 
-Скриншоты окон лежат в папке `docs/screenshots`:
+Вход в систему:
 
-| Окно | Файл |
-|------|------|
-| Авторизация | `docs/screenshots/login.png` |
-| Регистрация | `docs/screenshots/register.png` |
-| Каталог услуг | `docs/screenshots/services.png` |
-| Оформление заказа | `docs/screenshots/order-create.png` |
-| Список заказов | `docs/screenshots/orders.png` |
-| Пользователи | `docs/screenshots/users.png` |
+![Авторизация](docs/screenshots/login.png)
+
+Регистрация с проверкой полей:
+
+![Регистрация](docs/screenshots/register.png)
+
+Каталог услуг (вывод по шаблону, поиск, фильтр и сортировка):
+
+![Каталог услуг](docs/screenshots/services.png)
+
+Оформление заказ-наряда:
+
+![Оформление заказа](docs/screenshots/order-create.png)
+
+Управление заказами (администратор):
+
+![Заказы](docs/screenshots/orders.png)
+
+Пользователи и роли:
+
+![Пользователи](docs/screenshots/users.png)
 
 ## Установка
 
@@ -32,9 +45,9 @@
 3. Укажите свой сервер в строке подключения `AutoServiceApp/App.config`:
    ```xml
    <add name="AutoServiceDB"
-        connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=AutoServiceDB;Integrated Security=True" />
+        connectionString="Data Source=.;Initial Catalog=AutoServiceDB;Integrated Security=True" />
    ```
-   Для LocalDB: `Data Source=(localdb)\MSSQLLocalDB`.
+   Для SQL Express: `Data Source=.\SQLEXPRESS`, для LocalDB: `Data Source=(localdb)\MSSQLLocalDB`.
 4. Откройте `AutoServiceWPF.sln` в Visual Studio и запустите проект (F5).
 
 ## Использование
