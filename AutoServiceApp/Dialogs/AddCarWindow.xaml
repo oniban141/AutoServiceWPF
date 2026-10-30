@@ -1,0 +1,33 @@
+<Window x:Class="AutoServiceApp.Dialogs.AddCarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новый автомобиль" Width="400" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" FontSize="14">
+    <StackPanel Margin="20">
+        <TextBlock Text="Госномер * (А123ВС77)"/>
+        <TextBox x:Name="PlateBox" MaxLength="9" CharacterCasing="Upper"/>
+
+        <TextBlock Text="VIN * (17 символов)"/>
+        <TextBox x:Name="VinBox" MaxLength="17" CharacterCasing="Upper"/>
+
+        <TextBlock Text="Марка *"/>
+        <TextBox x:Name="BrandBox" MaxLength="50"/>
+
+        <TextBlock Text="Модель *"/>
+        <TextBox x:Name="ModelBox" MaxLength="50"/>
+
+        <TextBlock Text="Год выпуска *"/>
+        <TextBox x:Name="YearBox" MaxLength="4"/>
+
+        <TextBlock Text="Цвет"/>
+        <TextBox x:Name="ColorBox" MaxLength="30"/>
+
+        <TextBlock x:Name="ErrorText" Style="{StaticResource ErrorText}"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Добавить" IsDefault="True" Click="AddButton_Click"/>
+            <Button Content="Отмена" IsCancel="True"
+                    Background="{StaticResource AccentLightBrush}" Foreground="{StaticResource AccentBrush}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
