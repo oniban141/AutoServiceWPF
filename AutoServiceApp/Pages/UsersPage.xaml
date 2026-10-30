@@ -1,0 +1,32 @@
+<Page x:Class="AutoServiceApp.Pages.UsersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Пользователи">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Пользователи и роли" Style="{StaticResource PageTitle}"/>
+
+        <!-- Редактирование выбранного пользователя -->
+        <Border DockPanel.Dock="Right" Width="260" Margin="12,0,0,0" Padding="12"
+                BorderBrush="{StaticResource AccentLightBrush}" BorderThickness="1">
+            <StackPanel>
+                <TextBlock x:Name="SelectedText" Text="Выберите пользователя" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <TextBlock Text="Роль"/>
+                <ComboBox x:Name="RoleBox" DisplayMemberPath="RoleName" SelectedValuePath="RoleID"/>
+                <CheckBox x:Name="ActiveBox" Content="Учётная запись активна" Margin="0,4,0,8"/>
+                <TextBlock x:Name="ErrorText" Style="{StaticResource ErrorText}"/>
+                <Button x:Name="SaveButton" Content="Сохранить" IsEnabled="False" Click="SaveButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="UsersGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                  HeadersVisibility="Column" SelectionChanged="UsersGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding UserID}" Width="50"/>
+                <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="140"/>
+                <DataGridTextColumn Header="Роль" Binding="{Binding RoleName}" Width="140"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*"/>
+                <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>
