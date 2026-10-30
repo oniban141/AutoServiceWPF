@@ -35,6 +35,7 @@ namespace AutoServiceApp.Pages
                 return;
             }
 
+            ErrorText.Text = "";
             try
             {
                 if (_users.LoginExists(LoginBox.Text))
