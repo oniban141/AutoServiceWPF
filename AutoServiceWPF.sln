@@ -1,9 +1,9 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AutoServiceApp", "AutoServiceApp\AutoServiceApp.csproj", "{6F1D2C3B-8A4E-4B7C-9D21-3E5F6A7B8C90}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutoServiceApp", "AutoServiceApp\AutoServiceApp.csproj", "{6F1D2C3B-8A4E-4B7C-9D21-3E5F6A7B8C90}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
