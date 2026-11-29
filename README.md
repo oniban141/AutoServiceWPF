@@ -1,121 +1,121 @@
-# Автосервис – WPF-приложение для учёта заказ-нарядов
+# Auto Service — WPF Work Order Management Application
 
-Настольное приложение для автосервиса: клиенты регистрируются, смотрят каталог услуг и оформляют заказ-наряды на ремонт своих автомобилей, а менеджер и администратор ведут все заказы – меняют статус, мастера и состав услуг. Приложение написано на C# (WPF, .NET Framework 4.8) и работает с базой данных MS SQL Server `AutoServiceDB`, разработанной в лабораторной работе № 3.
+A desktop application for an auto repair shop: customers register, browse the service catalog and create repair work orders for their vehicles, while managers and administrators manage all orders, updating their status, assigned technician and selected services. The application is written in C# (WPF, .NET Framework 4.8) and uses the MS SQL Server database `AutoServiceDB`, developed in Lab 3.
 
-## Визуальная демонстрация
+## Visual demonstration
 
-Вход в систему:
+Sign-in screen:
 
-![Авторизация](docs/screenshots/login.png)
+![Sign in](docs/screenshots/login.png)
 
-Регистрация с проверкой полей:
+Registration with field validation:
 
-![Регистрация](docs/screenshots/register.png)
+![Registration](docs/screenshots/register.png)
 
-Каталог услуг (вывод по шаблону, поиск, фильтр и сортировка):
+Service catalog (template-based display, search, filtering and sorting):
 
-![Каталог услуг](docs/screenshots/services.png)
+![Service catalog](docs/screenshots/services.png)
 
-Оформление заказ-наряда:
+Creating a work order:
 
-![Оформление заказа](docs/screenshots/order-create.png)
+![Create order](docs/screenshots/order-create.png)
 
-Управление заказами (администратор):
+Order management (administrator):
 
-![Заказы](docs/screenshots/orders.png)
+![Orders](docs/screenshots/orders.png)
 
-Пользователи и роли:
+Users and roles:
 
-![Пользователи](docs/screenshots/users.png)
+![Users](docs/screenshots/users.png)
 
-## Установка
+## Installation
 
-Требования: Windows 10/11, Visual Studio 2022 с рабочей нагрузкой «Разработка классических приложений .NET», .NET Framework 4.8, MS SQL Server (Express или LocalDB) и SQL Server Management Studio.
+Requirements: Windows 10/11, Visual Studio 2022 with the .NET desktop development workload, .NET Framework 4.8, MS SQL Server (Express or LocalDB), and SQL Server Management Studio.
 
-1. Клонируйте репозиторий:
+1. Clone the repository:
    ```bash
    git clone https://github.com/oniban141/AutoServiceWPF.git
    cd AutoServiceWPF
    ```
-2. Создайте базу данных: в SSMS выполните по очереди скрипты
+2. Create the database: run the following scripts in SSMS in order:
    ```text
-   Database/01_CreateAutoServiceDB.sql   – таблицы и тестовые данные
-   Database/02_UsersAndRoles.sql         – роли и учётные записи
+   Database/01_CreateAutoServiceDB.sql   — tables and sample data
+   Database/02_UsersAndRoles.sql         — roles and user accounts
    ```
-3. Укажите свой сервер в строке подключения `AutoServiceApp/App.config`:
+3. Specify your server in the connection string in `AutoServiceApp/App.config`:
    ```xml
    <add name="AutoServiceDB"
         connectionString="Data Source=.;Initial Catalog=AutoServiceDB;Integrated Security=True" />
    ```
-   Для SQL Express: `Data Source=.\SQLEXPRESS`, для LocalDB: `Data Source=(localdb)\MSSQLLocalDB`.
-4. Откройте `AutoServiceWPF.sln` в Visual Studio и запустите проект (F5).
+   For SQL Express: `Data Source=.\SQLEXPRESS`, for LocalDB: `Data Source=(localdb)\MSSQLLocalDB`.
+4. Open `AutoServiceWPF.sln` in Visual Studio and run the project (F5).
 
-## Использование
+## Usage
 
-После запуска открывается окно входа. Можно войти, зарегистрироваться как клиент или продолжить как гость.
+The sign-in window opens at startup. You can sign in, register as a customer or continue as a guest.
 
-Тестовые учётные записи:
+Test accounts:
 
-| Логин | Пароль | Роль |
-|-------|--------|------|
-| `admin` | `admin123` | Администратор |
-| `manager` | `manager123` | Менеджер |
-| `ivanov` | `client123` | Клиент (Иванов И. И.) |
+| Username | Password | Role |
+|----------|----------|------|
+| `admin` | `admin123` | Administrator |
+| `manager` | `manager123` | Manager |
+| `ivanov` | `client123` | Customer (I. I. Ivanov) |
 
-Права доступа по ролям:
+Role-based access permissions:
 
-| Функция | Гость | Клиент | Менеджер | Администратор |
-|---------|:-----:|:------:|:--------:|:-------------:|
-| Каталог услуг (поиск, фильтр, сортировка) | + | + | + | + |
-| Регистрация и вход | + | – | – | – |
-| Оформление заказа | – | на свои авто | на любого клиента | на любого клиента |
-| Просмотр заказов | – | только свои | все | все |
-| Отмена открытого заказа | – | + | – | – |
-| Редактирование заказа (статус, мастер, услуги) | – | – | + | + |
-| Удаление заказа | – | – | – | + |
-| Управление пользователями и ролями | – | – | – | + |
+| Feature | Guest | Customer | Manager | Administrator |
+|---------|:-----:|:--------:|:-------:|:-------------:|
+| Service catalog (search, filtering, sorting) | + | + | + | + |
+| Registration and sign-in | + | – | – | – |
+| Create an order | – | Own vehicles | Any customer | Any customer |
+| View orders | – | Own orders only | All | All |
+| Cancel an open order | – | + | – | – |
+| Edit an order (status, technician, services) | – | – | + | + |
+| Delete an order | – | – | – | + |
+| Manage users and roles | – | – | – | + |
 
-Типовой сценарий клиента: «Регистрация» → вход → «Каталог услуг» → «Оформить заказ» → выбрать автомобиль (или добавить кнопкой «+»), мастера, дату и услуги → «Сохранить» → заказ появится в разделе «Заказы».
+Typical customer workflow: Registration → sign in → Service catalog → Create order → select a vehicle (or add one using the + button), technician, date and services → Save → the order appears in the Orders section.
 
-Все поля форм проверяются: формат логина, длина и состав пароля, телефон `+7XXXXXXXXXX`, e-mail, госномер `А123ВС77`, VIN из 17 символов, год выпуска, количество услуг от 1 до 100, планируемая дата не раньше даты заказа. Ошибки подключения и ограничений БД перехватываются и выводятся понятным сообщением, необработанные исключения ловит обработчик `App.DispatcherUnhandledException`.
+All form fields are validated: username format, password length and composition, phone number `+7XXXXXXXXXX`, email, license plate `A123BC77`, 17-character VIN, year of manufacture, service quantity from 1 to 100, and a scheduled date no earlier than the order date. Database connection and constraint errors are caught and displayed with a clear message; unhandled exceptions are caught by `App.DispatcherUnhandledException`.
 
-## Структура проекта
+## Project structure
 
 ```text
 AutoServiceWPF/
 ├── AutoServiceWPF.sln
 ├── Database/
-│   ├── 01_CreateAutoServiceDB.sql   # схема и тестовые данные БД (ЛР № 3)
-│   └── 02_UsersAndRoles.sql         # таблицы Roles и Users
+│   ├── 01_CreateAutoServiceDB.sql   # database schema and sample data (Lab 3)
+│   └── 02_UsersAndRoles.sql         # Roles and Users tables
 └── AutoServiceApp/
-    ├── App.xaml(.cs)                # стили и глобальная обработка ошибок
-    ├── App.config                   # строка подключения к БД
-    ├── MainWindow.xaml(.cs)         # главное окно: меню и Frame для страниц
+    ├── App.xaml(.cs)                # styles and global error handling
+    ├── App.config                   # database connection string
+    ├── MainWindow.xaml(.cs)         # main window: menu and Frame for pages
     ├── Models/                      # User, Role, Service, Car, Client, Master, Order, OrderItem
     ├── Data/                        # Db, UserRepository, CatalogRepository, OrderRepository
-    ├── Services/                    # Session (роли), Navigator, Validator, PasswordHasher
+    ├── Services/                    # Session (roles), Navigator, Validator, PasswordHasher
     ├── Pages/                       # Login, Register, Services, Orders, OrderEdit, Users
-    └── Dialogs/                     # AddCarWindow – добавление автомобиля
+    └── Dialogs/                     # AddCarWindow — adding a vehicle
 ```
 
-## Данные
+## Data
 
-Используется база `AutoServiceDB` (MS SQL Server), приведённая к 3НФ:
+The application uses the `AutoServiceDB` database (MS SQL Server), normalized to third normal form (3NF):
 
-| Таблица | Назначение |
-|---------|------------|
-| `ClientTypes`, `Clients` | клиенты и их типы |
-| `Cars` | автомобили клиентов |
-| `Masters` | мастера и их специализация |
-| `ServiceCategories`, `Services` | справочник услуг с ценой и длительностью |
-| `Parts` | запчасти на складе |
-| `WorkOrders` | заказ-наряды: даты, автомобиль, мастер, статус, сумма |
-| `OrderServices`, `OrderParts` | услуги и запчасти в заказе (связь «многие ко многим») |
-| `Payments` | оплаты заказов |
-| `Roles`, `Users` | роли и учётные записи приложения |
+| Table | Purpose |
+|-------|---------|
+| `ClientTypes`, `Clients` | Customers and their types |
+| `Cars` | Customer vehicles |
+| `Masters` | Technicians and their specializations |
+| `ServiceCategories`, `Services` | Service catalog with prices and durations |
+| `Parts` | Spare parts in stock |
+| `WorkOrders` | Work orders: dates, vehicle, technician, status and total |
+| `OrderServices`, `OrderParts` | Services and parts included in an order (many-to-many relationship) |
+| `Payments` | Order payments |
+| `Roles`, `Users` | Application roles and user accounts |
 
-Пароли хранятся в виде хеша SHA-256. Все запросы параметризованы (`SqlParameter`), изменения заказа выполняются в транзакциях.
+Passwords are stored as SHA-256 hashes. All queries are parameterized (`SqlParameter`), and order updates are performed within transactions.
 
-## Лицензия
+## License
 
-Проект распространяется по лицензии MIT – см. файл [LICENSE](LICENSE).
+The project is distributed under the MIT license — see the [LICENSE](LICENSE) file.
